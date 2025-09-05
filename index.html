@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Toast Notification</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Toast Message</h1>
+
+  <div class="btn-container">
+    <button onclick="showToast('success')" id="Success">Success</button>
+    <button onclick="showToast('error')" id="error">Error</button>
+    <button onclick="showToast('invalid')" id="invalid">Invalid</button>
+  </div>
+
+  <div id="toastBox"></div>
+
+  <script>
+    let toastBox = document.getElementById('toastBox');
+
+    function showToast(type) {
+      let toast = document.createElement('div');
+      toast.classList.add('toast', type);
+
+      // Toast icon
+      let icon = document.createElement('div');
+      icon.classList.add('toast-icon');
+
+      // Toast message
+      let message = document.createElement('div');
+      message.classList.add('toast-message');
+
+      if (type === 'success') {
+        message.innerText = "Successfully submitted!";
+      } else if (type === 'error') {
+        message.innerText = "Please fix the error!";
+      } else if (type === 'invalid') {
+        message.innerText = "Invalid input, check again!";
+      }
+
+      // Timestamp
+      let time = document.createElement('div');
+      time.classList.add('toast-time');
+      time.innerText = new Date().toLocaleTimeString();
+
+      // Progress bar
+      let progress = document.createElement('div');
+      progress.classList.add('toast-progress');
+
+      // Append elements
+      toast.appendChild(icon);
+      toast.appendChild(message);
+      toast.appendChild(time);
+      toast.appendChild(progress);
+      toastBox.appendChild(toast);
+
+      // Animate progress
+      setTimeout(() => {
+        progress.style.width = "0%";
+      }, 100);
+
+      // Remove toast after 4 seconds
+      setTimeout(() => {
+        toast.remove();
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
